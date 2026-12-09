@@ -1,0 +1,226 @@
+{
+ "130b658b": {
+  "best": {
+   "n_estimators": 287,
+   "max_depth": 36,
+   "min_samples_leaf": 1,
+   "max_features": "log2",
+   "class_weight": "balanced",
+   "threshold": 0.2179
+  },
+  "best_val_f1": 0.9984,
+  "trials": [
+   {
+    "trial": 1,
+    "params": {
+     "n_estimators": 200,
+     "max_depth": 0,
+     "min_samples_leaf": 1,
+     "max_features": "sqrt",
+     "class_weight": "balanced",
+     "threshold": 0.5
+    },
+    "val_f1": 0.9807,
+    "val_precision": 0.9991,
+    "val_recall": 0.9631,
+    "seconds": 5.5
+   },
+   {
+    "trial": 2,
+    "params": {
+     "n_estimators": 274,
+     "max_depth": 1,
+     "min_samples_leaf": 2,
+     "max_features": "sqrt",
+     "class_weight": "balanced",
+     "threshold": 0.6419
+    },
+    "val_f1": 0.462,
+    "val_precision": 1.0,
+    "val_recall": 0.3004,
+    "seconds": 5.1
+   },
+   {
+    "trial": 3,
+    "params": {
+     "n_estimators": 287,
+     "max_depth": 36,
+     "min_samples_leaf": 1,
+     "max_features": "log2",
+     "class_weight": "balanced",
+     "threshold": 0.2179
+    },
+    "val_f1": 0.9984,
+    "val_precision": 0.9987,
+    "val_recall": 0.9982,
+    "seconds": 12.8
+   },
+   {
+    "trial": 4,
+    "params": {
+     "n_estimators": 127,
+     "max_depth": 20,
+     "min_samples_leaf": 1,
+     "max_features": "sqrt",
+     "class_weight": "none",
+     "threshold": 0.3323
+    },
+    "val_f1": 0.9973,
+    "val_precision": 0.9991,
+    "val_recall": 0.9955,
+    "seconds": 8.6
+   },
+   {
+    "trial": 5,
+    "params": {
+     "n_estimators": 256,
+     "max_depth": 32,
+     "min_samples_leaf": 1,
+     "max_features": "sqrt",
+     "class_weight": "none",
+     "threshold": 0.4042
+    },
+    "val_f1": 0.9967,
+    "val_precision": 0.9991,
+    "val_recall": 0.9942,
+    "seconds": 14.0
+   },
+   {
+    "trial": 6,
+    "params": {
+     "n_estimators": 104,
+     "max_depth": 38,
+     "min_samples_leaf": 3,
+     "max_features": "sqrt",
+     "class_weight": "none",
+     "threshold": 0.258
+    },
+    "val_f1": 0.9903,
+    "val_precision": 0.9812,
+    "val_recall": 0.9996,
+    "seconds": 6.8
+   },
+   {
+    "trial": 7,
+    "params": {
+     "n_estimators": 347,
+     "max_depth": 24,
+     "min_samples_leaf": 11,
+     "max_features": "all",
+     "class_weight": "none",
+     "threshold": 0.5217
+    },
+    "val_f1": 0.9874,
+    "val_precision": 0.9811,
+    "val_recall": 0.9938,
+    "seconds": 20.5
+   },
+   {
+    "trial": 8,
+    "params": {
+     "n_estimators": 391,
+     "max_depth": 15,
+     "min_samples_leaf": 5,
+     "max_features": "all",
+     "class_weight": "none",
+     "threshold": 0.5464
+    },
+    "val_f1": 0.9951,
+    "val_precision": 0.9991,
+    "val_recall": 0.9911,
+    "seconds": 20.3
+   },
+   {
+    "trial": 9,
+    "params": {
+     "n_estimators": 297,
+     "max_depth": 2,
+     "min_samples_leaf": 2,
+     "max_features": "log2",
+     "class_weight": "balanced",
+     "threshold": 0.7132
+    },
+    "val_f1": 0.5877,
+    "val_precision": 1.0,
+    "val_recall": 0.4161,
+    "seconds": 6.3
+   },
+   {
+    "trial": 10,
+    "params": {
+     "n_estimators": 353,
+     "max_depth": 15,
+     "min_samples_leaf": 4,
+     "max_features": "log2",
+     "class_weight": "balanced",
+     "threshold": 0.4221
+    },
+    "val_f1": 0.7828,
+    "val_precision": 0.6549,
+    "val_recall": 0.9729,
+    "seconds": 10.5
+   },
+   {
+    "trial": 11,
+    "params": {
+     "n_estimators": 123,
+     "max_depth": 11,
+     "min_samples_leaf": 17,
+     "max_features": "all",
+     "class_weight": "balanced",
+     "threshold": 0.5655
+    },
+    "val_f1": 0.7944,
+    "val_precision": 0.6601,
+    "val_recall": 0.9973,
+    "seconds": 7.2
+   },
+   {
+    "trial": 12,
+    "params": {
+     "n_estimators": 110,
+     "max_depth": 29,
+     "min_samples_leaf": 2,
+     "max_features": "log2",
+     "class_weight": "none",
+     "threshold": 0.7937
+    },
+    "val_f1": 0.9789,
+    "val_precision": 0.9995,
+    "val_recall": 0.9591,
+    "seconds": 3.1
+   }
+  ],
+  "validation": {
+   "fit_tasks": 322033,
+   "val_tasks": 80509,
+   "val_problems": 2247
+  },
+  "summary": {
+   "from": "Random Forest",
+   "trials": 12,
+   "best_val_f1": 0.9984,
+   "test_f1": 0.9990600241708071,
+   "before_test_f1": 0.9991935483870967,
+   "changed": {
+    "n_estimators": [
+     200,
+     287
+    ],
+    "max_depth": [
+     0,
+     36
+    ],
+    "max_features": [
+     "sqrt",
+     "log2"
+    ],
+    "threshold": [
+     0.5,
+     0.2179
+    ]
+   }
+  },
+  "dataset": "hdfs"
+ }
+}

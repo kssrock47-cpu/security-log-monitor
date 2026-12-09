@@ -1,0 +1,167 @@
+[
+ {
+  "id": "d-forest",
+  "algo": "forest",
+  "name": "Random Forest",
+  "params": {
+   "n_estimators": 200,
+   "max_depth": 0,
+   "min_samples_leaf": 1,
+   "max_features": "sqrt",
+   "class_weight": "balanced",
+   "threshold": 0.5
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "d-tree",
+  "algo": "tree",
+  "name": "Decision Tree",
+  "params": {
+   "max_depth": 0,
+   "min_samples_leaf": 1,
+   "criterion": "gini",
+   "class_weight": "balanced",
+   "threshold": 0.5
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "d-linsvm",
+  "algo": "linsvm",
+  "name": "Linear SVM",
+  "params": {
+   "C": 1.0,
+   "class_weight": "balanced",
+   "max_iter": 5000
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "d-logreg",
+  "algo": "logreg",
+  "name": "Logistic Regression",
+  "params": {
+   "C": 1.0,
+   "class_weight": "balanced",
+   "max_iter": 2000,
+   "threshold": 0.5
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "d-hgb",
+  "algo": "hgb",
+  "name": "Gradient Boosting",
+  "params": {
+   "learning_rate": 0.1,
+   "max_iter": 200,
+   "max_depth": 0,
+   "class_weight": "balanced",
+   "threshold": 0.5
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "d-mlp",
+  "algo": "mlp",
+  "name": "Neural Network",
+  "params": {
+   "hidden_layers": "64,32",
+   "activation": "relu",
+   "alpha": 0.0001,
+   "learning_rate_init": 0.001,
+   "max_iter": 30,
+   "max_train": 0,
+   "threshold": 0.5
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "d-pca",
+  "algo": "pca",
+  "name": "PCA",
+  "params": {
+   "variance": 0.95,
+   "alert_top_pct": 3.0
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "d-iforest",
+  "algo": "iforest",
+  "name": "Isolation Forest",
+  "params": {
+   "n_estimators": 200,
+   "max_samples": 0,
+   "max_features": 1.0,
+   "alert_top_pct": 3.0
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "d-autoencoder",
+  "algo": "autoencoder",
+  "name": "Autoencoder",
+  "params": {
+   "hidden_layers": "32,8,32",
+   "activation": "relu",
+   "alpha": 0.0001,
+   "max_iter": 50,
+   "max_train": 50000,
+   "alert_top_pct": 3.0
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "d-ocsvm",
+  "algo": "ocsvm",
+  "name": "One-Class SVM",
+  "params": {
+   "nu": 0.03,
+   "kernel": "rbf",
+   "gamma": "scale",
+   "max_train": 20000,
+   "alert_top_pct": 3.0
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "d-lof",
+  "algo": "lof",
+  "name": "Local Outlier Factor",
+  "params": {
+   "n_neighbors": 20,
+   "max_train": 20000,
+   "alert_top_pct": 3.0
+  },
+  "builtin": true,
+  "created": "2026-11-26T20:25:07"
+ },
+ {
+  "id": "130b658b",
+  "algo": "forest",
+  "name": "Random Forest (AI-tuned)",
+  "params": {
+   "n_estimators": 287,
+   "max_depth": 36,
+   "min_samples_leaf": 1,
+   "max_features": "log2",
+   "class_weight": "balanced",
+   "threshold": 0.2179
+  },
+  "builtin": false,
+  "created": "2026-12-10T01:22:02",
+  "tuned": true
+ }
+]

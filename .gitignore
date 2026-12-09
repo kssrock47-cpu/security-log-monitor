@@ -16,7 +16,12 @@ data/research/*.log
 
 data/eval/*/
 data/eval/*.txt
-data/arena/
+# Saved arena scores ship with the project so a fresh copy shows them straight away
+data/arena/*
+!data/arena/results.json
+!data/arena/tunings.json
+!data/arena/contenders.json
+
 data/assistant.json
 data/arena_build.*
 
