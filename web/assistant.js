@@ -142,7 +142,7 @@
     body.insertAdjacentHTML("beforeend", `<div class="ai-msg user">${esc(question)}</div>`);
     const el = document.createElement("div");
     el.className = "ai-msg bot";
-    el.innerHTML = `<span class="muted small">Reading the monitor's data…</span>`;
+    el.innerHTML = `<span class="muted small">Reading the monitor's data… The first answer after starting can take up to a minute while the model loads.</span>`;
     body.appendChild(el);
     body.scrollTop = body.scrollHeight;
     let text = "", facts = "";

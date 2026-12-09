@@ -265,8 +265,8 @@ class WindowsSource(Source):
         admin_note = None
         if "Security" in chans and not _is_admin():
             # Windows returns "no events" (not an error) to normal users, so say it plainly
-            admin_note = ("The Security log (logons and failed passwords) needs administrator rights. "
-                          "Close the monitor, right-click run.bat and choose Run as administrator.")
+            admin_note = ("The Security log (logons and failed passwords) needs administrator rights, so it is skipped; System and Application events are still being read. "
+                          "To include it: close the monitor, right-click run.bat and choose Run as administrator.")
         every = int(self.config.get("every") or 5)
         seen = deque(maxlen=50000)
         seen_set = set()

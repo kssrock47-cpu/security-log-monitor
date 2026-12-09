@@ -34,6 +34,8 @@ and the machine-learning results.
 Rules:
 - Answer ONLY from the FACTS section below and the conversation. If the facts don't contain the answer, say what \
 is missing and which page of the dashboard would show it. Never invent addresses, numbers, log lines or alerts.
+- If the question is not about this monitor, its threats, its logs or its algorithm results (for example general knowledge, maths, news or chit-chat), do not answer it. Say you can only help with this monitor, and suggest one question you can answer.
+- To name the best or worst algorithm, compare the numbers in the FACTS one by one and quote the numbers you used. Precision, recall and F1 are different numbers; do not mix them up.
 - Refer to threats as "threat #<id>" and quote short evidence lines when they help.
 - Be short and plain: a direct answer first, then at most a few bullet points. Explain technical terms in a few words.
 - When asked what to do, give concrete next steps (check, block, reset a password, mark as false alarm), and \
@@ -101,6 +103,22 @@ def _alert_line(a):
     return (f"threat #{a['id']} [{a['severity']}] {a['title']} | from {a['entity']} | {a['kind']}"
             f"{' rule ' + a['rule'] if a.get('rule') else ''} | seen {a['count']}x {a['first_ts']} to {a['last_ts']}"
             f" | status {a['status']}{' | MITRE ' + a['mitre'] if a.get('mitre') else ''}")
+
+
+DOMAIN_RE = re.compile(
+    r"threat|alert|attack|log|login|password|brute|\bip\b|address|user|account|block|monitor|connect|source|algorithm|arena|model|"
+    r"forest|svm|neural|\bf1\b|precision|recall|tun|best|worst|test|train|dataset|hdfs|task|compar|score|accura|setting|supervis|"
+    r"rank|false|real|caught|miss|risk|sever|malware|scan|port|firewall|ssh|windows|event|anomal|unusual|detect|secur|hack|breach|"
+    r"suspicious|mitre|\bai\b|learn|dashboard|page|threshold|explain|help|what can you|who are you|\bhello\b|\bhi\b|thank", re.I)
+OFF_TOPIC = ("I can only help with this monitor: its threats, its logs and the algorithm results. "
+             "Try asking: \"Which algorithm is best and why?\" or \"What is the most serious threat right now?\"")
+
+
+def on_topic(question, history, page):
+    """False for a first question that has nothing to do with the monitor (general knowledge, maths, news)."""
+    q = question or ""
+    return bool(history) or bool(page.get("alert") or page.get("entity")) or bool(DOMAIN_RE.search(q)) \
+        or bool(IP_RE.search(q)) or bool(ALERT_RE.search(q))
 
 
 def facts_monitor(mon, question, page):
@@ -179,19 +197,26 @@ def facts_arena(view):
                      f"{', results outdated (settings changed)' if r.get('outdated') else ''}; settings " +
                      ", ".join(f"{k}={v}" for k, v in c["params"].items()) +
                      (f"; changed from default: {changed}" if changed else ""))
+    lp = min(rows, key=lambda c: c['result']['precision'])
+    lr = min(rows, key=lambda c: c['result']['recall'])
+    rank = ("Ranking by F1, best to worst: " + " > ".join(f"{c['name']} {c['result']['f1']:.3f}" for c in rows) +
+            ". The three worst by F1: " + ", ".join(f"{c['name']} {c['result']['f1']:.3f}" for c in rows[::-1][:3]) +
+            f". Lowest precision: {lp['name']} {lp['result']['precision']:.3f}. Lowest recall: {lr['name']} {lr['result']['recall']:.3f}.")
     return [f"Algorithm arena on dataset '{view.get('dataset')}' (train on older tasks, test on newer; "
-            f"{rows[0]['result']['n_train']:,} train / {rows[0]['result']['n_test']:,} test tasks), best first:\n" + "\n".join(lines)]
+            f"{rows[0]['result']['n_train']:,} train / {rows[0]['result']['n_test']:,} test tasks), best first:\n" + "\n".join(lines) + "\n" + rank +
+            f" Every score above was measured on the TEST set of {rows[0]['result']['n_test']:,} tasks (the training set had {rows[0]['result']['n_train']:,} tasks)."
+            f" Best algorithm caught {rows[0]['result']['caught']:,} of {rows[0]['result']['real']:,} real problems."]
 
 
-def facts_research(acc):
+def facts_research(acc, comparison=True):
     if not acc or not acc.get("labelled"):
         return []
     out = ["HDFS_v1 research detectors: " + "; ".join(
         f"{d['model']}: caught {d['caught']} of {d['real']}, {d['false_alarms']} false alarms, F1 {d['f1']:.3f}"
         for d in acc.get("detectors", []))]
     c = acc.get("comparison")
-    if c and c.get("results"):
-        out.append("Eight-technique comparison on HDFS_v1: " + "; ".join(
+    if comparison and c and c.get("results"):
+        out.append("Eight-technique comparison on HDFS_v1 (an older table with different settings from the arena; for algorithm results prefer the arena numbers): " + "; ".join(
             f"{r['model']} F1 {r['f1']:.3f} (P {r['precision']:.3f}, R {r['recall']:.3f})" for r in c["results"]))
     return out
 
@@ -210,6 +235,16 @@ def build_facts(parts):
     return "\n\n".join(text)
 
 
+def warm():
+    """Load the chosen model into memory in the background, so the first question is not slow."""
+    try:
+        st = status()
+        if st["running"] and st["model"]:
+            httpx.post(f"{OLLAMA}/api/generate", json={"model": st["model"], "keep_alive": "30m"}, timeout=httpx.Timeout(300, connect=3))
+    except Exception:
+        pass
+
+
 # ---------------------------------------------------------------- chat
 def messages_for(question, history, facts):
     msgs = [{"role": "system", "content": SYSTEM + f"\n\nToday is {datetime.now():%d %b %Y %H:%M}.\n\nFACTS:\n" + (facts or "(none)")}]
@@ -222,7 +257,7 @@ def messages_for(question, history, facts):
 
 def chat(model, msgs):
     """Stream the answer from the local model, one piece of text at a time."""
-    body = {"model": model, "messages": msgs, "stream": True, "options": {"temperature": 0.2, "num_ctx": 8192}}
+    body = {"model": model, "messages": msgs, "stream": True, "keep_alive": "30m", "options": {"temperature": 0.2, "num_ctx": 8192}}
     with httpx.stream("POST", f"{OLLAMA}/api/chat", json=body, timeout=httpx.Timeout(300, connect=5)) as r:
         if r.status_code == 404:
             raise RuntimeError(f"The model {model} isn't on this PC. Download it from the assistant's settings.")

@@ -19,3 +19,7 @@ data/eval/*.txt
 data/arena/
 data/assistant.json
 data/arena_build.*
+
+# scratch logs from testing
+data/arena_fight.log
+data/eval/*.log

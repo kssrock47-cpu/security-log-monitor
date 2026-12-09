@@ -378,7 +378,7 @@
     renderThreatList();
     const list = threatFiltered();
     const id = arg ? +arg : (list[0] || M.list[0] || {}).id;
-    if (id) openThreat(id); else $("#tdetail").innerHTML = `<div class="empty"><h2>No threats</h2><p>Nothing suspicious so far. Try the attack lab to see what a threat looks like.</p><a class="btn primary" href="#/lab">Open the attack lab</a></div>`;
+    if (id) openThreat(id); else $("#tdetail").innerHTML = `<div class="empty"><h2>No threats</h2><p>Nothing suspicious so far. Try the attack lab to see what a threat looks like, or click <b>Guided demo</b> (bottom left) for a 2-minute walkthrough.</p><a class="btn primary" href="#/lab">Open the attack lab</a></div>`;
   };
 
   function threatFiltered() {

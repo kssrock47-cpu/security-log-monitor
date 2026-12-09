@@ -188,17 +188,31 @@
   }
 
   function speedPlot(rows) {
-    const W = 520, H = 300, L = 50, B = 40, T = 14, R = 16;
+    const W = 520, H = 300, L = 50, B = 40, T = 14, R = 84;
     const t = rows.map((c) => Math.max(0.05, c.result.train_seconds + c.result.check_seconds));
     const lo = Math.log10(Math.min(...t) / 1.5), hi = Math.log10(Math.max(...t) * 1.5);
     const x = (s) => L + ((Math.log10(Math.max(0.05, s)) - lo) / Math.max(0.3, hi - lo)) * (W - L - R);
     const y = (f) => T + (1 - f) * (H - T - B);
     const ticks = [0.1, 1, 10, 60, 600].filter((s) => Math.log10(s) >= lo && Math.log10(s) <= hi);
-    const pts = rows.map((c, i) => {
+    // spread the labels out so two dots with similar scores never print on top of each other
+    const placed = rows.map((c, i) => ({ x0: x(t[i]) - 8, x1: x(t[i]) + 8, y: y(c.result.f1) })), ly = [];
+    rows.map((c, i) => ({ i, px: x(t[i]), py: y(c.result.f1), w: Math.min(c.name.length, 18) * 6.3 + 12 }))
+      .sort((a, b) => a.py - b.py || a.px - b.px)
+      .forEach((p) => {
+        for (const off of [0, 13, -13, 26, -26, 39, -39, 52, -52]) {
+          const yy = p.py + off, x0 = p.px + 9, x1 = x0 + p.w;
+          if (yy < 6 || yy > H - B + 4) continue;
+          if (!placed.some((q) => Math.abs(q.y - yy) < 12.5 && q.x0 < x1 && x0 < q.x1)) { placed.push({ x0, x1, y: yy }); ly[p.i] = yy; return; }
+        }
+        ly[p.i] = p.py;
+      });
+    const dots = [], labels = [];
+    rows.forEach((c, i) => {
       const px = x(t[i]), py = y(c.result.f1);
-      return `<circle cx="${px}" cy="${py}" r="6" fill="${famColor(c)}" stroke="#fff" stroke-width="1.5"><title>${esc(c.name)}: F1 ${f3(c.result.f1)}, ${secs(t[i])}</title></circle>
-        <text x="${px + 9}" y="${py + 4}" class="val">${esc(c.name.length > 18 ? c.name.slice(0, 17) + "…" : c.name)}</text>`;
-    }).join("");
+      dots.push((Math.abs(ly[i] - py) > 3 ? `<line x1="${px}" y1="${py}" x2="${px + 7}" y2="${ly[i]}" stroke="#9aa7b6" stroke-width="1"/>` : "") + `<circle cx="${px}" cy="${py}" r="6" fill="${famColor(c)}" stroke="#fff" stroke-width="1.5"><title>${esc(c.name)}: F1 ${f3(c.result.f1)}, ${secs(t[i])}</title></circle>`);
+      labels.push(`<text x="${px + 9}" y="${ly[i] + 4}" class="val lbl2">${esc(c.name.length > 18 ? c.name.slice(0, 17) + "…" : c.name)}</text>`);
+    });
+    const pts = dots.join("") + labels.join("");
     return `<div class="legend" style="margin:0 0 6px">${Object.entries(FAM).map(([k, v]) => `<span><i style="background:${famColor({ family: k })};border-radius:50%"></i>${v}</span>`).join("")}</div>
     <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="F1 against time for each algorithm">
       ${[0, 0.25, 0.5, 0.75, 1].map((f) => `<line x1="${L}" x2="${W - R}" y1="${y(f)}" y2="${y(f)}" class="grid"/><text x="${L - 8}" y="${y(f) + 4}" text-anchor="end" class="tick">${f}</text>`).join("")}

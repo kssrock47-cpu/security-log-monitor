@@ -954,7 +954,7 @@ def _assistant_facts(question, page):
     except Exception as e:
         parts.append(f"(live monitor facts unavailable: {e})")
     name = page.get("page") or ""
-    want_arena = name == "arena" or re.search(r"algorithm|arena|model|forest|svm|neural|f1|precision|recall|tun|best", question, re.I)
+    want_arena = name == "arena" or re.search(r"algorithm|arena|model|forest|svm|neural|f1|precision|recall|tun|best|worst|test|train|dataset|hdfs|tasks|compar|score|accura|setting|supervis|rank|false alarm|caught|missed", question, re.I)
     if want_arena:
         ds = _arena_ds(page.get("dataset"))
         if ds:
@@ -962,7 +962,7 @@ def _assistant_facts(question, page):
     if name in ("accuracy", "research", "alerts", "how") or want_arena:
         try:
             if has_data():
-                parts += assistant.facts_research(accuracy())
+                parts += assistant.facts_research(accuracy(), comparison=not want_arena)
         except Exception:
             pass
     return assistant.build_facts(parts)
@@ -981,6 +981,11 @@ def assistant_chat(a: AskReq):
 
     def gen():
         try:
+            if not assistant.on_topic(q, a.history, a.page or {}):
+                yield f"data: {json.dumps({'model': st['model'], 'facts': ''})}\n\n"
+                yield f"data: {json.dumps({'t': assistant.OFF_TOPIC})}\n\n"
+                yield f"data: {json.dumps({'done': True})}\n\n"
+                return
             facts = _assistant_facts(q, a.page or {})
             yield f"data: {json.dumps({'model': st['model'], 'facts': facts})}\n\n"
             for piece in assistant.chat(st["model"], assistant.messages_for(q, a.history, facts)):
@@ -1002,6 +1007,7 @@ def main():
             pipeline.run(DEMO_LOG, DB, DEMO_LABELS, None, 0.03, demo=True)
     # prepare the dashboard data in the background, so the first page opens quickly
     threading.Thread(target=lambda: has_data() and bundle(), daemon=True).start()
+    threading.Thread(target=assistant.warm, daemon=True).start()  # load the AI model now, so the first answer is quick
     url = f"http://localhost:{PORT}"
     print(f"\n  Security Log Monitor is running at {url}\n  Close this window to stop it.\n")
     if not os.environ.get("SECLOG_NO_BROWSER"):
