@@ -214,6 +214,18 @@ The simple "new place" signal finds most of the red team but is far too noisy fo
 * A supervised model trained on many confirmed threats, building on today's feedback loop
 * More automatic response: firewall rules on Linux (iptables), and alerts to Telegram or email
 
+## Security of the monitor itself (known limits, planned for FYP2)
+
+This is a prototype for one PC. It is safe to demo (the dashboard, MySQL, Elasticsearch, Kibana, Logstash and Ollama all listen on 127.0.0.1 only; the syslog receiver is off until switched on; the AI runs locally), but it is not hardened against attack. Known limits and the planned fixes:
+
+* **No login on the dashboard, and no cross-site check.** Any local user, or any website open in the browser, can send requests to localhost. *Planned:* check the Host and Origin headers on every request, then add an optional access token.
+* **The syslog receiver (port 5140) has no authentication.** Anyone on the network can send fake log lines to flood it or hide a real attack. *Planned:* a shared secret or TLS (syslog over TLS), and an allowlist of sender addresses.
+* **Elasticsearch security is off and MySQL's oot has no password.** Acceptable only on a PC where nothing outside can reach them. *Planned:* enable Elasticsearch security with an API key, and a MySQL user with a password and only the privileges it needs.
+* **Packages are not pinned.** equirements.txt accepts newer versions, so a bad update would be installed on the next setup. *Planned:* pinned versions with hashes, and a dependency vulnerability scan.
+* **The log parsers are not fuzz-tested.** Malformed or very large input could make one slow down or crash. *Planned:* fuzz testing, limits on line length and upload size, and checks for slow regular expressions.
+* **Administrator mode runs the whole program as administrator.** It is needed only to read the Windows Security log and to add real firewall rules. *Planned:* a small separate helper that holds the administrator rights, so the web server can run as a normal user.
+* **Escaping of log text has not been fully audited.** Log lines come from attackers and are shown in the dashboard. *Planned:* a Content-Security-Policy header and a review of every place that writes HTML.
+
 ## Project layout
 
     server.py            web server and API
