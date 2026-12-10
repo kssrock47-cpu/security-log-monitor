@@ -5,6 +5,16 @@ Supervisor: Dr. Shapla Khanam. Collaborator: Ts. Dr. Muhammad Faiz bin Mohd Zaki
 
 It takes security logs from anywhere, watches them live or checks them offline, and raises a threat when something looks wrong, explained in plain words with the log lines as proof. **The AI does a first check. A person still decides what matters.**
 
+## Quick start (about 5 minutes)
+
+1. Install **Python 3.10 or newer** from https://www.python.org/downloads/. On Windows, tick **Add python.exe to PATH** during setup.
+2. Get the project: click the green **Code** button on GitHub, then **Download ZIP**, and unzip it. (Or `git clone`.)
+3. **Windows:** double-click `run.bat`. **Mac or Linux:** run `bash run.sh`. The first run installs what it needs (a few minutes, internet needed once), then opens http://localhost:8600. Run it normally, not as administrator.
+4. Click **Guided demo** (about 6 minutes). It explains every screen and runs a whole attack story live.
+5. For the research results, open the **Research (HDFS_v1 logs)** group in the left menu: **Results**, **Accuracy** and **Algorithm arena**. They are included, so nothing needs downloading.
+
+MySQL, the ELK Stack and the AI assistant (Ollama) are optional extras and are **not** needed for steps 1 to 5. See [MYSQL.md](MYSQL.md), [ELK.md](ELK.md) and the AI assistant note below.
+
 ## Two parts
 
 **1. Live monitor (any security logs)**
