@@ -46,7 +46,7 @@
   const STEPS = [
     { title: "Welcome to the Security Log Monitor", page: "#/monitor",
       text: `Computers keep a diary of everything they do, called a <b>log</b>. This monitor reads security logs, uses AI to spot threats, and explains each one in plain words.
-             <br><br>This tour takes about 6 minutes. It explains each part and runs a real demo: attacks are launched, caught, explained, blocked, and the AI learns from you.
+             <br><br>This tour takes about 8 minutes. It explains each part and runs a real demo: attacks are launched, caught, explained, blocked, and the AI learns from you.
              <label class="tour-check"><input type="checkbox" id="tourFresh"> Start fresh: clear old threats and make the AI forget earlier lessons (best for a demo)</label>` },
     { title: "The radar: who's active", page: "#/monitor", target: ".radar-card",
       text: `Every dot is an <b>IP address or user</b> that wrote to the logs in the last 15 minutes. Green is normal. Gold is worth checking. Red is a threat, and the closer to the middle, the more dangerous. Click any dot to open its full profile.` },
@@ -114,6 +114,12 @@
       text: `The research part of the project. The same methods run on <b>HDFS_v1</b>, a public dataset of 11 million real log lines with an official answer key. This page shows what was found.` },
     { title: "How often it's right", page: "#/accuracy", target: ".acc",
       text: `Checked fairly: the models learned from the older 70% of the logs and were tested on the newer 30%. Each dot is a real problem: filled if caught, hollow if missed.` },
+    { title: "Comparing algorithms head to head", page: "#/arena", target: ".arena-board .board-head",
+      text: `The <b>Algorithm arena</b> has a catalogue of 15 detection algorithms. Each one you run is scored on the same HDFS_v1 data: how many real problems it caught (recall), how many alarms were right (precision), and the F1 score that combines them. Algorithms that learn from an answer key (supervised) score about 0.999. Those that work without one (unsupervised) score much lower, between 0.25 and 0.69. That gap is the honest cost of not having labels.` },
+    { title: "Quality against speed", page: "#/arena", target: ".arena-charts .panel:nth-of-type(2)",
+      text: `Each dot is one algorithm. Higher is better quality, further left is faster. You can change an algorithm's settings, add your own, or let the AI tune the settings. The AI never sees the test data while it tunes, so the scores stay fair.` },
+    { title: "Ask the AI", page: "#/arena", target: "#aiFab",
+      text: `The <b>Ask the AI</b> button opens a chat assistant that runs on this PC with Ollama, so no log line leaves the computer. It answers only from the monitor's own data (threats, evidence, address profiles and these results), and <b>Show what the AI was given</b> lists exactly which facts it used. It needs Ollama installed, and the first answer can take up to a minute while the model loads. A person still decides.` },
     { title: "That's the tour", page: "#/monitor",
       text: `You've seen it read logs, catch known attacks in seconds, catch an unknown one with AI, tell the attack story, score the risk, <b>learn from your answers</b>, block the attacker and write a report.
              <br><br>Tip: switch on <b>Show technical terms</b> (top right) to see the algorithm names (Drain3, Isolation Forest, Random Forest) and MITRE ATT&CK codes. <b>The AI does a first check. A person still decides what matters.</b>` },

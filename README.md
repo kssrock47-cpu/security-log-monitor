@@ -10,7 +10,7 @@ It takes security logs from anywhere, watches them live or checks them offline, 
 1. Install **Python 3.10 or newer** from https://www.python.org/downloads/. On Windows, tick **Add python.exe to PATH** during setup.
 2. Get the project: click the green **Code** button on GitHub, then **Download ZIP**, and unzip it. (Or `git clone`.)
 3. **Windows:** double-click `run.bat`. **Mac or Linux:** run `bash run.sh`. The first run installs what it needs (a few minutes, internet needed once), then opens http://localhost:8600. Run it normally, not as administrator.
-4. Click **Guided demo** (about 6 minutes). It explains every screen and runs a whole attack story live.
+4. Click **Take the guided demo** on the Live monitor page (about 8 minutes). It explains every screen and runs a whole attack story live.
 5. For the research results, open the **Research (HDFS_v1 logs)** group in the left menu: **Results**, **Accuracy** and **Algorithm arena**. They are included, so nothing needs downloading.
 
 MySQL, the ELK Stack and the AI assistant (Ollama) are optional extras and are **not** needed for steps 1 to 5. See [MYSQL.md](MYSQL.md), [ELK.md](ELK.md) and the AI assistant note below.
@@ -43,7 +43,7 @@ MySQL, the ELK Stack and the AI assistant (Ollama) are optional extras and are *
 * **MySQL:** switch on **Keep a copy in MySQL** on the Connect logs page and every log line and threat is also stored in MySQL tables (`sources`, `events`, `alerts`, with foreign keys and indexes) plus views for the usual questions (top attackers, threats per hour, accounts under attack, threats by MITRE ATT&CK tactic). The page shows those reports live from MySQL; `mysql/queries.sql` has more. The monitor's own store stays one SQLite file. Setup scripts download and start MySQL 8.4 on Windows without administrator rights; see [MYSQL.md](MYSQL.md).
 * **Incident report:** one click makes a PDF of any threat: what happened, the attack story, the evidence and the response.
 * **Presentation mode:** a full-screen view for a projector, with the map, the radar, live threats and the riskiest addresses. Press M to switch view, Esc to leave.
-* **Guided demo:** a 23-step tour that explains every screen and runs the whole story live (about 6 minutes). Tick "Start fresh" to clear old threats and lessons first.
+* **Guided demo:** a 26-step tour that explains every screen, runs the whole attack story live and ends with the algorithm arena and the AI assistant (about 8 minutes). Tick "Start fresh" to clear old threats and lessons first.
 * **Attack lab:** a pretend company network in Malaysia with 9 attacks to launch, timed to show how fast each one is caught. "Quiet data theft" matches no known pattern, so only the AI can catch it. "Sneaky data theft" gets through until you teach the AI. The AI learning page shows a before and after chart.
 
 * **AI assistant:** a chat panel on every page (**Ask the AI**, bottom right) and an **Ask the AI to explain** button on every threat. It runs a large language model on this PC through [Ollama](https://ollama.com), so no log line leaves the computer, and it answers only from the monitor's own data: the threats, their evidence lines, address profiles, attack stories, the arena results and the HDFS_v1 results (retrieval-augmented generation). **Show what the AI was given** lists exactly those facts under each answer. Setup: install Ollama, then pick a model in the panel (qwen2.5:7b, 4.7 GB, or qwen2.5:3b, 1.9 GB, for PCs without a graphics card).
